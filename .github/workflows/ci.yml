@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    types: [opened, synchronize]
+
+permissions: {} # Each job defines its own permissions explicitly
+
+jobs:
+  build:
+    name: Build
+    permissions:
+      contents: read # Access to check out code and install dependencies
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out Git repository
+        uses: actions/checkout@v7
+
+      - name: Enable Corepack
+        run: |
+          npm install --global corepack@latest
+          corepack enable
+
+      - name: Set up Node.js environment
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Typecheck code with TypeScript
+        run: pnpm run typecheck
+
+      - name: Check code formatting with Oxfmt
+        run: pnpm run format:check
+
+      - name: Lint code with Oxlint
+        run: pnpm run lint
+
+      - name: Build
+        run: pnpm run build

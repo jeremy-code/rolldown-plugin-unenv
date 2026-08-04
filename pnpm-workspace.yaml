@@ -1,0 +1,19 @@
+catalog:
+  # Pinned to match `nitro`, `vite-plugin-cloudflare`, and `nuxt`.
+  #
+  # https://github.com/nitrojs/nitro/blob/52abde8aa9d85215bc0e8dc3b007f29fc6112ac3/package.json#L85
+  # https://github.com/cloudflare/workers-sdk/blob/386ff6e9ac97c331f90cd3db80c3869f6b17ad8c/packages/vite-plugin-cloudflare/package.json#L58
+  # https://github.com/nuxt/nuxt/blob/d45857f5e4a6681502676e0183982b63f843644f/pnpm-workspace.yaml#L201
+  unenv: 2.0.0-rc.24
+
+# Dependency Resolution (https://pnpm.io/settings#dependency-resolution)
+update:
+  githubActions: true
+minimumReleaseAge: 1440 # 1 day in minutes
+minimumReleaseAgeStrict: true
+trustPolicy: no-downgrade
+blockExoticSubdeps: true
+
+# Build settings (https://pnpm.io/settings#build-settings)
+verifyDepsBeforeRun: install
+strictDepBuilds: true
